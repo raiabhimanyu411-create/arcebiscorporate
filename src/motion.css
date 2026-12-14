@@ -1,0 +1,484 @@
+/* =========================================================================
+   Motion: page entrance, scroll reveals, hero effects and micro-interactions.
+   Everything is switched off for visitors who prefer reduced motion.
+   ========================================================================= */
+
+/* Keep the mega menu open while the pointer travels down to it */
+@media (min-width: 1025px) {
+  .nav,
+  .nav__list {
+    height: 100%;
+  }
+
+  .nav__list > li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+}
+
+/* ---------- Page transition ---------- */
+.page-enter {
+  animation: pageIn 0.6s var(--ease) both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Load-in (hero content) ---------- */
+.anim-in {
+  animation: fadeUp 0.9s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.anim-zoom {
+  animation: zoomIn 1.1s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Headline lines slide up from behind a mask */
+.anim-line {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.anim-line > span {
+  display: inline-block;
+  animation: lineUp 1s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.hero__title .anim-line,
+.page-hero__title .anim-line {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lineUp {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Hero image, scan line, floating badge ---------- */
+.hero__img {
+  animation: heroZoom 2.2s var(--ease) both;
+}
+
+.hero__media {
+  animation: fadeIn 1.2s var(--ease) both;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 85%,
+    rgba(255, 255, 255, 0.7) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  animation: scan 5.5s ease-in-out 1.6s infinite;
+  opacity: 0;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(calc(100vh));
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(calc(100vh));
+    opacity: 0;
+  }
+}
+
+.product-hero__frame .hero__scan {
+  animation-duration: 6s;
+}
+
+.float-card {
+  animation: popIn 0.7s var(--ease) 1s both, float 6s ease-in-out 1.7s infinite;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Check mark draws itself */
+.draw-check circle,
+.draw-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.8s var(--ease) forwards;
+}
+
+.draw-check circle {
+  animation-delay: 1.3s;
+}
+
+.draw-check path {
+  animation-delay: 1.8s;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-60px, 40px);
+  }
+}
+
+/* ---------- Scroll reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+[data-reveal='up'] {
+  transform: translateY(36px);
+}
+
+[data-reveal='left'] {
+  transform: translateX(-48px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(48px);
+}
+
+[data-reveal='zoom'] {
+  transform: scale(0.92);
+}
+
+[data-reveal='steps'] {
+  opacity: 1;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cards keep their hover lift after revealing */
+.product[data-reveal].is-visible,
+.tech[data-reveal].is-visible {
+  transition: opacity 0.9s var(--ease) var(--d, 0ms), transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease), background-color 0.25s var(--ease);
+}
+
+.product[data-reveal].is-visible:hover {
+  transform: translateY(-6px);
+}
+
+.challenge[data-reveal].is-visible,
+.capability[data-reveal].is-visible,
+.mini-card[data-reveal].is-visible {
+  transition: opacity 0.9s var(--ease) var(--d, 0ms), transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.challenge[data-reveal].is-visible:hover,
+.capability[data-reveal].is-visible:hover,
+.mini-card[data-reveal].is-visible:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Approach steps: light up one after another ---------- */
+.approach__steps[data-reveal] .approach__step {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: calc(var(--i) * 160ms);
+}
+
+.approach__steps.is-visible .approach__step {
+  opacity: 1;
+  transform: none;
+}
+
+.approach__icon {
+  transition: background-color 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.approach__steps.is-visible .approach__icon {
+  animation: pulseIcon 0.9s var(--ease) both;
+  animation-delay: calc(var(--i) * 260ms + 500ms);
+}
+
+@keyframes pulseIcon {
+  0% {
+    background: var(--white-12);
+    transform: scale(1);
+  }
+  45% {
+    background: var(--acrebis-burgundy);
+    transform: scale(1.12);
+  }
+  100% {
+    background: var(--white-12);
+    transform: scale(1);
+  }
+}
+
+.approach__step:hover .approach__icon {
+  background: var(--acrebis-burgundy);
+  transform: translateY(-4px);
+}
+
+/* Timeline steps */
+.timeline[data-reveal] .timeline__step {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: calc(var(--i) * 300ms + 150ms);
+}
+
+.timeline.is-visible .timeline__step {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Micro-interactions ---------- */
+.vertical__icon,
+.tech__icon {
+  transition: transform 0.4s var(--ease), background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.vertical:hover .vertical__icon {
+  background: var(--acrebis-white);
+  color: var(--acrebis-navy);
+  transform: translateY(-4px) rotate(-4deg);
+}
+
+.tech:hover .tech__icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* Burgundy line grows under product cards on hover */
+.product {
+  position: relative;
+}
+
+.product::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--acrebis-burgundy);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+
+.product:hover::after {
+  transform: scaleX(1);
+}
+
+.product__name a {
+  color: inherit;
+}
+
+/* Primary button shine sweep */
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease);
+}
+
+.btn--primary:hover::before {
+  transform: translateX(120%);
+}
+
+/* Solution finder & industries: content swaps animate */
+.finder__card {
+  animation: slideCard 0.5s var(--ease) both;
+}
+
+.industries__panel {
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+@keyframes slideCard {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.finder__option {
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.finder__option:hover {
+  transform: translateX(4px);
+}
+
+.why__list li {
+  transition: transform 0.3s var(--ease);
+}
+
+.why__list li:hover {
+  transform: translateX(6px);
+}
+
+.why__check {
+  transition: transform 0.3s var(--ease);
+}
+
+.why__list li:hover .why__check {
+  transform: scale(1.15);
+}
+
+.alliances__list li {
+  transition: color 0.25s var(--ease);
+}
+
+.alliances__list li:hover {
+  color: var(--acrebis-navy);
+}
+
+/* CTA skyline slowly pans */
+.cta__skyline {
+  animation: skyline 24s ease-in-out infinite alternate;
+}
+
+@keyframes skyline {
+  from {
+    transform: scale(1.04) translateX(0);
+  }
+  to {
+    transform: scale(1.04) translateX(-24px);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .approach__steps[data-reveal] .approach__step,
+  .timeline[data-reveal] .timeline__step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero__scan,
+  .page-hero__glow,
+  .product-hero::before {
+    display: none;
+  }
+
+  .draw-check circle,
+  .draw-check path {
+    stroke-dashoffset: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+  }
+}
